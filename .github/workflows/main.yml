@@ -15,7 +15,6 @@ jobs:
       - name: Unzip project file
         run: |
           unzip -o "*.zip" -d project_src
-          # Agar zip ke andar ek folder hai to usay root par laayein
           SUBDIR=$(find project_src -maxdepth 2 -name "build.gradle*" -exec dirname {} \; | head -n 1)
           if [ -n "$SUBDIR" ]; then
             cp -r "$SUBDIR"/* .
@@ -27,8 +26,8 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK Licenses
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Generate Debug Keystore if missing
         run: |
